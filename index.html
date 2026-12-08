@@ -2,301 +2,677 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zarif Learn Cyber Security</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-        :root {
-            --primary-color: #00ff88;
-            --secondary-color: #00cc6a;
-            --bg-color: #0a0a0a;
-            --card-bg: #1a1a1a;
-            --text-color: #e0e0e0;
-            --heading-color: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05080b">
+<meta name="description" content="Zarif Learn Cyber Security - آموزش امنیت سایبری، لینوکس، شبکه و پایتون به زبان فارسی دری.">
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<title>Zarif Learn Cyber Security</title>
 
-        body {
-            font-family: 'Vazirmatn', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
-            padding: 20px 0;
-            border-bottom: 2px solid var(--primary-color);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.1);
-        }
+<style>
+:root {
+    --bg: #05080b;
+    --panel: #0c1419;
+    --green: #00ff99;
+    --blue: #00d9ff;
+    --text: #f5faff;
+    --muted: #a4b4bc;
+}
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
 
-        .logo span {
-            color: var(--heading-color);
-        }
+/* DIGITAL BACKGROUND */
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0,255,153,.13), transparent 30%),
+      radial-gradient(circle at 85% 60%, rgba(0,217,255,.12), transparent 35%),
+      linear-gradient(135deg,#05080b,#08141b,#05080b);
+}
 
-        nav a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .12;
+    background-image:
+      linear-gradient(rgba(0,255,153,.15) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,255,153,.15) 1px,transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom,black,transparent 90%);
+}
 
-        nav a:hover {
-            color: var(--primary-color);
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
-            border-bottom: 1px solid #333;
-        }
+.container {
+    width: min(1150px,92%);
+    margin: auto;
+}
 
-        .hero h1 {
-            font-size: 2.5rem;
-            color: var(--heading-color);
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
-        }
+/* NAVIGATION */
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            color: #ccc;
-        }
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(5,8,11,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,255,153,.2);
+}
 
-        .btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: #000;
-            padding: 12px 30px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s;
-            border: 2px solid var(--primary-color);
-        }
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        .btn:hover {
-            background-color: transparent;
-            color: var(--primary-color);
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
-        }
+.logo {
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 900;
+    text-shadow: 0 0 15px rgba(0,255,153,.4);
+}
 
-        /* Services Section */
-        .services {
-            padding: 60px 20px;
-            background-color: #0f0f0f;
-        }
+.logo i {
+    margin-left: 8px;
+}
 
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 40px;
-        }
+.nav-links {
+    display: flex;
+    gap: 23px;
+    list-style: none;
+}
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+.nav-links a {
+    font-size: 14px;
+    color: #d8e2e8;
+    transition: .3s;
+}
 
-        .card {
-            background-color: var(--card-bg);
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #333;
-            transition: transform 0.3s, border-color 0.3s;
-        }
+.nav-links a:hover {
+    color: var(--green);
+}
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-        }
+.menu-btn {
+    display: none;
+    background: none;
+    color: var(--green);
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
 
-        .card h3 {
-            color: var(--heading-color);
-            margin-bottom: 15px;
-            font-size: 1.3rem;
-        }
+/* HERO */
 
-        .card p {
-            font-size: 0.95rem;
-            color: #bbb;
-        }
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 70px;
+    position: relative;
+}
 
-        /* About Section */
-        .about {
-            padding: 60px 20px;
-            text-align: center;
-            background-color: #0a0a0a;
-            border-top: 1px solid #333;
-        }
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 55px;
+}
 
-        .about p {
-            max-width: 800px;
-            margin: 0 auto;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
+.tag {
+    display: inline-block;
+    color: var(--green);
+    border: 1px solid rgba(0,255,153,.4);
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+    background: rgba(0,255,153,.06);
+}
 
-        /* Contact Section */
-        .contact {
-            padding: 60px 20px;
-            background-color: #0f0f0f;
-            text-align: center;
-        }
+.hero h1 {
+    font-size: clamp(30px,5vw,55px);
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
 
-        .contact-info {
-            margin-top: 20px;
-            font-size: 1.1rem;
-        }
+.hero h1 span {
+    background: linear-gradient(90deg,var(--green),var(--blue));
+    -webkit-background-clip: text;
+    color: transparent;
+}
 
-        .contact-info a {
-            color: var(--primary-color);
-            text-decoration: none;
-            margin: 0 10px;
-        }
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
 
-        /* Footer */
-        footer {
-            background-color: #000;
-            padding: 20px;
-            text-align: center;
-            border-top: 1px solid #333;
-            font-size: 0.9rem;
-            color: #777;
-        }
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            .container {
-                flex-direction: column;
-                gap: 15px;
-            }
-            nav ul {
-                gap: 15px;
-            }
-        }
-    </style>
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #00170d;
+    box-shadow: 0 0 20px rgba(0,255,153,.25);
+}
+
+.btn-outline {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(0,255,153,.3);
+}
+
+/* PROFILE */
+
+.profile-frame {
+    width: min(320px,100%);
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(135deg,var(--green),var(--blue),transparent);
+    box-shadow: 0 0 40px rgba(0,255,153,.2);
+    animation: floating 4s ease-in-out infinite;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--bg);
+}
+
+@keyframes floating {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-12px)}
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg,rgba(15,28,34,.95),rgba(7,14,19,.95));
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 28px;
+    border-radius: 16px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--green);
+    box-shadow: 0 10px 35px rgba(0,255,153,.09);
+}
+
+.card i {
+    color: var(--green);
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: var(--blue);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--green);
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-box {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 35px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid rgba(0,255,153,.18);
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.about-box h3 {
+    color: var(--green);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: var(--panel);
+    border: 1px solid rgba(0,255,153,.2);
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.contact-box a {
+    color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    background: #020507;
+    border-top: 1px solid rgba(0,255,153,.2);
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.socials a {
+    font-size: 23px;
+    color: var(--green);
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--blue);
+    transform: scale(1.2);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        right: 0;
+        width: 100%;
+        background: #081117;
+        flex-direction: column;
+        padding: 22px 7%;
+        border-bottom: 1px solid var(--green);
+        gap: 17px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile-frame {
+        width: 240px;
+        grid-row: 1;
+    }
+
+    .about-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <div class="container">
-            <a href="#" class="logo">
-                <span>&#128736;</span> Zarif Learn <span>Cyber Security</span>
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="#home">خانه</a></li>
-                    <li><a href="#services">خدمات</a></li>
-                    <li><a href="#about">درباره ما</a></li>
-                    <li><a href="#contact">تماس</a></li>
-                </ul>
-            </nav>
+<header>
+<nav class="navbar container">
+    <a href="#home" class="logo">
+        <i class="fas fa-shield-halved"></i>
+        Zarif Learn
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">خانه</a></li>
+        <li><a href="#courses">دوره‌ها</a></li>
+        <li><a href="#cyber">امنیت سایبری</a></li>
+        <li><a href="#linux">لینوکس</a></li>
+        <li><a href="#python">پایتون</a></li>
+        <li><a href="#about">درباره من</a></li>
+        <li><a href="#contact">تماس</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero container" id="home">
+    <div class="hero-content">
+
+        <div>
+            <span class="tag">
+                <i class="fas fa-circle-check"></i>
+                پلتفرم آموزش امنیت دیجیتال
+            </span>
+
+            <h1>
+                به دنیای <span>امنیت سایبری</span> خوش آمدید
+            </h1>
+
+            <p>
+                یاد بگیر، تمرین کن و از دنیای دیجیتال محافظت کن.
+                آموزش رایگان و کاربردی امنیت سایبری، شبکه، لینوکس و پایتون
+                به زبان فارسی دری.
+            </p>
+
+            <div class="buttons">
+                <a href="#courses" class="btn btn-primary">
+                    شروع یادگیری
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    درباره من
+                </a>
+            </div>
         </div>
-    </header>
 
-    <section id="home" class="hero">
-        <h1>به Zarif Learn Cyber Security خوش آمدید</h1>
-        <p>مرجع آموزش رایگان امنیت سایبری به زبان فارسی دری. مفاهیم را ساده، کاربردی و قابل اعتماد بیاموزید.</p>
-        <a href="#services" class="btn">شروع یادگیری</a>
-    </section>
-
-    <section id="services" class="services">
-        <h2 class="section-title">حوزه‌های آموزشی</h2>
-        <div class="cards-grid">
-            <div class="card">
-                <h3>&#128187; امنیت سایبری</h3>
-                <p>آشنایی با اصول پایه و پیشرفته حفاظت از داده‌ها و سیستم‌ها در برابر تهدیدات دیجیتال.</p>
-            </div>
-            <div class="card">
-                <h3>&#128421; شبکه‌ها</h3>
-                <p>درک معماری شبکه، پروتکل‌های ارتباطی و روش‌های امن‌سازی شبکه‌های کامپیوتری.</p>
-            </div>
-            <div class="card">
-                <h3>&#128024; لینوکس</h3>
-                <p>مدیریت سیستم‌عامل لینوکس، دستورات خط فرمان و پیکربندی سرورهای امن.</p>
-            </div>
-            <div class="card">
-                <h3>&#128187; پایتون</h3>
-                <p>برنامه‌نویسی پایتون برای اتوماسیون تست‌های امنیتی و توسعه ابزارهای هک اخلاقی.</p>
-            </div>
-            <div class="card">
-                <h3>&#128246; امنیت وای‌فای</h3>
-                <p>روش‌های رمزنگاری وای‌فای، شناسایی نقاط ضعف و محافظت از شبکه‌های بی‌سیم.</p>
-            </div>
-            <div class="card">
-                <h3>&#128308; هک اخلاقی</h3>
-                <p>تکنیک‌های نفوذ قانونی برای شناسایی آسیب‌پذیری‌ها قبل از حمله هکرها.</p>
-            </div>
+        <div class="profile-frame">
+            <img src="assets/zarif-profile.jpg"
+                 alt="عکس زریف"
+                 onerror="this.style.display='none';this.parentElement.innerHTML='<i class=&quot;fas fa-user-shield&quot; style=&quot;font-size:110px;color:#00ff99;display:grid;place-items:center;height:100%&quot;></i>';">
         </div>
-    </section>
 
-    <section id="about" class="about">
-        <h2 class="section-title">چرا Zarif Learn؟</h2>
-        <p>
-            ما معتقدیم آموزش امنیت سایبری باید در دسترس همه باشد. در این وب‌سایت، ما مفاهیم پیچیده را به زبان ساده و کاربردی توضیح می‌دهیم تا شما بتوانید دانش خود را گسترش دهید و در ساختن دنیای دیجیتال امن‌تر سهیم باشید. از سطح مقدماتی تا پیشرفته، همراه شما هستیم.
+    </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>مسیرهای آموزشی</h2>
+        <p>دانش خود را با آموزش‌های کاربردی گسترش دهید.</p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card" id="cyber">
+            <i class="fas fa-shield-halved"></i>
+            <h3>امنیت سایبری</h3>
+            <p>مفاهیم امنیت اطلاعات، حفاظت دیجیتال، تهدیدات و روش‌های دفاعی.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+        <article class="card">
+            <i class="fas fa-network-wired"></i>
+            <h3>شبکه‌های کامپیوتری</h3>
+            <p>آموزش مدل OSI، TCP/IP، DNS، DHCP و مفاهیم شبکه.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+        <article class="card" id="linux">
+            <i class="fab fa-linux"></i>
+            <h3>آموزش لینوکس</h3>
+            <p>دستورات ترمینال، مدیریت فایل‌ها، کاربران و سیستم‌عامل لینوکس.</p>
+            <a href="linux/">ورود به بخش لینوکس ←</a>
+        </article>
+
+        <article class="card" id="python">
+            <i class="fab fa-python"></i>
+            <h3>برنامه‌نویسی پایتون</h3>
+            <p>از مقدمات برنامه‌نویسی تا ساخت پروژه‌های کاربردی امنیتی.</p>
+            <a href="python/">ورود به بخش پایتون ←</a>
+        </article>
+
+        <article class="card">
+            <i class="fas fa-wifi"></i>
+            <h3>امنیت وای‌فای</h3>
+            <p>آشنایی با WPA2، WPA3 و روش‌های ایمن‌سازی شبکه بی‌سیم.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+        <article class="card">
+            <i class="fas fa-code"></i>
+            <h3>امنیت وب</h3>
+            <p>شناخت آسیب‌پذیری‌های وب و روش‌های پیشگیری و آزمایش امن.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+        <article class="card">
+            <i class="fas fa-key"></i>
+            <h3>رمزنگاری</h3>
+            <p>آشنایی با رمزنگاری، هش، کلیدهای عمومی و خصوصی.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+        <article class="card">
+            <i class="fas fa-user-secret"></i>
+            <h3>هک اخلاقی</h3>
+            <p>یادگیری اصول ارزیابی امنیت با اجازه و در محیط‌های آزمایشگاهی.</p>
+            <a href="#contact">مشاهده آموزش ←</a>
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>درباره من</h2>
+        <p>آشنایی با بنیان‌گذار Zarif Learn Cyber Security</p>
+    </div>
+
+    <div class="about-box">
+
+        <div class="profile-frame">
+            <img src="assets/zarif-profile.jpg"
+                 alt="زریف"
+                 onerror="this.style.display='none';this.parentElement.innerHTML='<i class=&quot;fas fa-user-shield&quot; style=&quot;font-size:100px;color:#00ff99;display:grid;place-items:center;height:100%&quot;></i>';">
+        </div>
+
+        <div>
+            <h3>سلام، من زریف هستم!</h3>
+            <p>
+                به Zarif Learn Cyber Security خوش آمدید.
+                هدف من ارائه آموزش‌های رایگان و کاربردی در زمینه تکنالوژی،
+                امنیت سایبری، شبکه، لینوکس و برنامه‌نویسی پایتون است.
+                <br><br>
+                باور دارم که با دانش، تمرین و یادگیری مسئولانه
+                می‌توانیم دنیای دیجیتال امن‌تری بسازیم.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>ارتباط با من</h2>
+        <p>برای پیشنهادها و پرسش‌های آموزشی با من در تماس باشید.</p>
+    </div>
+
+    <div class="contact-box">
+        <p><i class="fas fa-envelope"></i>
+            ایمیل: <a href="mailto:zarifsharifi202@gmail.com">zarifsharifi202@gmail.com</a>
         </p>
-    </section>
 
-    <section id="contact" class="contact">
-        <h2 class="section-title">تماس با ما</h2>
-        <p>برای دریافت مشاوره یا ارسال سوالات خود با ما در ارتباط باشید.</p>
-        <div class="contact-info">
-            <p>&#128231; ایمیل: info@zariflearn.com</p>
-            <p>&#128222; تلگرام: @ZarifLearnCyber</p>
-        </div>
-    </section>
+        <p><i class="fab fa-instagram"></i>
+            اینستاگرام:
+            <a href="https://www.instagram.com/zarifcyber_job/" target="_blank" rel="noopener">
+                @zarifcyber_job
+            </a>
+        </p>
 
-    <footer>
-        <p>&copy; 2026 Zarif Learn Cyber Security. تمامی حقوق محفوظ است.</p>
-    </footer>
+        <p><i class="fab fa-github"></i>
+            گیت‌هاب:
+            <a href="https://github.com/zarifsharifi202-del" target="_blank" rel="noopener">
+                GitHub Profile
+            </a>
+        </p>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    <div class="socials">
+        <a href="https://www.instagram.com/zarifcyber_job/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://github.com/zarifsharifi202-del" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:zarifsharifi202@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <p>© 2026 Zarif Learn Cyber Security | تمام حقوق محفوظ است.</p>
+    <p>Learn • Practice • Protect</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+});
+</script>
 
 </body>
 </html>
