@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarif Learn Cyber Security</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --secondary-color: #00cc6a;
+            --bg-color: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--heading-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            border-bottom: 1px solid #333;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 60px 20px;
+            background-color: #0f0f0f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--heading-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #bbb;
+        }
+
+        /* About Section */
+        .about {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #0a0a0a;
+            border-top: 1px solid #333;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 60px 20px;
+            background-color: #0f0f0f;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <span>&#128736;</span> Zarif Learn <span>Cyber Security</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#services">خدمات</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#contact">تماس</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>به Zarif Learn Cyber Security خوش آمدید</h1>
+        <p>مرجع آموزش رایگان امنیت سایبری به زبان فارسی دری. مفاهیم را ساده، کاربردی و قابل اعتماد بیاموزید.</p>
+        <a href="#services" class="btn">شروع یادگیری</a>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">حوزه‌های آموزشی</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>&#128187; امنیت سایبری</h3>
+                <p>آشنایی با اصول پایه و پیشرفته حفاظت از داده‌ها و سیستم‌ها در برابر تهدیدات دیجیتال.</p>
+            </div>
+            <div class="card">
+                <h3>&#128421; شبکه‌ها</h3>
+                <p>درک معماری شبکه، پروتکل‌های ارتباطی و روش‌های امن‌سازی شبکه‌های کامپیوتری.</p>
+            </div>
+            <div class="card">
+                <h3>&#128024; لینوکس</h3>
+                <p>مدیریت سیستم‌عامل لینوکس، دستورات خط فرمان و پیکربندی سرورهای امن.</p>
+            </div>
+            <div class="card">
+                <h3>&#128187; پایتون</h3>
+                <p>برنامه‌نویسی پایتون برای اتوماسیون تست‌های امنیتی و توسعه ابزارهای هک اخلاقی.</p>
+            </div>
+            <div class="card">
+                <h3>&#128246; امنیت وای‌فای</h3>
+                <p>روش‌های رمزنگاری وای‌فای، شناسایی نقاط ضعف و محافظت از شبکه‌های بی‌سیم.</p>
+            </div>
+            <div class="card">
+                <h3>&#128308; هک اخلاقی</h3>
+                <p>تکنیک‌های نفوذ قانونی برای شناسایی آسیب‌پذیری‌ها قبل از حمله هکرها.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">چرا Zarif Learn؟</h2>
+        <p>
+            ما معتقدیم آموزش امنیت سایبری باید در دسترس همه باشد. در این وب‌سایت، ما مفاهیم پیچیده را به زبان ساده و کاربردی توضیح می‌دهیم تا شما بتوانید دانش خود را گسترش دهید و در ساختن دنیای دیجیتال امن‌تر سهیم باشید. از سطح مقدماتی تا پیشرفته، همراه شما هستیم.
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">تماس با ما</h2>
+        <p>برای دریافت مشاوره یا ارسال سوالات خود با ما در ارتباط باشید.</p>
+        <div class="contact-info">
+            <p>&#128231; ایمیل: info@zariflearn.com</p>
+            <p>&#128222; تلگرام: @ZarifLearnCyber</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Zarif Learn Cyber Security. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+</body>
+</html>
